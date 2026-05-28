@@ -1,0 +1,201 @@
+<h2>VideoFlow 霓虹赛博 · 完整设计方案</h2>
+<p class="subtitle">B 方案：换肤 + 布局增强 · 四色霓虹体系</p>
+
+<div class="section">
+  <h3>一、色彩体系</h3>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;">
+    <div style="background:#ff2d78;color:#fff;padding:24px 16px;border-radius:8px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;">#ff2d78</div>
+      <div style="font-size:0.7rem;margin-top:4px;opacity:0.9;">霓虹粉 · 主强调</div>
+      <div style="font-size:0.6rem;margin-top:8px;opacity:0.7;">卡片选中、主按钮、Logo 点缀</div>
+    </div>
+    <div style="background:#0ff;color:#000;padding:24px 16px;border-radius:8px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;">#0ff</div>
+      <div style="font-size:0.7rem;margin-top:4px;opacity:0.9;">电光青 · 次强调</div>
+      <div style="font-size:0.6rem;margin-top:8px;opacity:0.7;">链接、时间码、帧网格边框</div>
+    </div>
+    <div style="background:#bd00ff;color:#fff;padding:24px 16px;border-radius:8px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;">#bd00ff</div>
+      <div style="font-size:0.7rem;margin-top:4px;opacity:0.9;">紫霓虹 · 装饰</div>
+      <div style="font-size:0.6rem;margin-top:8px;opacity:0.7;">渐变过渡色、装饰线条</div>
+    </div>
+    <div style="background:#00ff88;color:#000;padding:24px 16px;border-radius:8px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;">#00ff88</div>
+      <div style="font-size:0.7rem;margin-top:4px;opacity:0.9;">翠绿 · 状态</div>
+      <div style="font-size:0.6rem;margin-top:8px;opacity:0.7;">成功状态、进度完成</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:12px;">
+    <div style="flex:1;background:#050510;border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:14px;">
+      <div class="label">背景色阶</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <div style="width:36px;height:36px;background:#050510;border-radius:4px;border:1px solid rgba(255,255,255,0.1);" title="--bg-deep"></div>
+        <div style="width:36px;height:36px;background:#0a0a18;border-radius:4px;border:1px solid rgba(255,255,255,0.1);" title="--bg-elevated"></div>
+        <div style="width:36px;height:36px;background:#0e0e20;border-radius:4px;border:1px solid rgba(255,255,255,0.1);" title="--bg-card"></div>
+        <div style="width:36px;height:36px;background:#12122a;border-radius:4px;border:1px solid rgba(255,255,255,0.1);" title="--bg-card-hover"></div>
+      </div>
+      <div style="font-size:0.6rem;color:#6a7a8a;margin-top:6px;">#050510 → #0a0a18 → #0e0e20 → #12122a</div>
+    </div>
+    <div style="flex:1;background:#050510;border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:14px;">
+      <div class="label">文字色阶</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <div style="width:36px;height:36px;background:#f0e8ff;border-radius:4px;" title="--text-primary"></div>
+        <div style="width:36px;height:36px;background:#9888b8;border-radius:4px;" title="--text-secondary"></div>
+        <div style="width:36px;height:36px;background:#5a4a78;border-radius:4px;" title="--text-muted"></div>
+      </div>
+      <div style="font-size:0.6rem;color:#6a7a8a;margin-top:6px;">#f0e8ff → #9888b8 → #5a4a78</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>二、页面布局变化</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">视频库 · 首页</div>
+      <div class="mockup-body">
+        <div style="background:#050510;padding:0;font-size:0.72rem;color:#d0d0e8;">
+          <!-- Header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,45,120,0.12);">
+            <div style="font-family:Georgia,serif;font-size:1rem;">
+              &#9670; <span style="color:#ff2d78;text-shadow:0 0 8px rgba(255,45,120,0.4);">VideoFlow</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="color:#6a6a8a;font-size:0.65rem;">视频库</span>
+              <span style="padding:6px 14px;border:1px solid #0ff;border-radius:3px;color:#0ff;font-size:0.65rem;box-shadow:0 0 8px rgba(0,255,255,0.12);">&#10514; 上传</span>
+            </div>
+          </div>
+          <!-- Hero -->
+          <div style="text-align:center;padding:36px 20px 24px;">
+            <div style="font-size:0.5rem;color:#ff2d78;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:6px;">Video Frame Extraction Suite</div>
+            <div style="font-family:Georgia,serif;font-size:1.8rem;">视<span style="color:#0ff;text-shadow:0 0 12px rgba(0,255,255,0.3);">频</span>库</div>
+            <div style="font-size:0.6rem;color:#5a4a78;margin-top:4px;">拖拽文件到页面 · 在线播放 · 智能截帧</div>
+            <div style="width:60px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,#ff2d78,#0ff,#bd00ff);"></div>
+          </div>
+          <!-- Video grid - 2 cols -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 20px;">
+            <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,45,120,0.2);border-radius:5px;overflow:hidden;box-shadow:0 0 12px rgba(255,45,120,0.08);">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,45,120,0.1),rgba(128,0,255,0.04));display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#ff2d78;position:relative;">
+                &#9654;
+                <span style="position:absolute;top:4px;right:6px;font-family:monospace;font-size:0.45rem;color:#0ff;background:rgba(0,0,0,0.85);padding:2px 6px;border-radius:2px;">00:05:23</span>
+              </div>
+              <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.65rem;">demo_video.mp4</span>
+                <span style="font-size:0.5rem;color:#ff2d78;background:rgba(255,45,120,0.1);padding:2px 6px;border-radius:2px;">MP4</span>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(0,255,255,0.1);border-radius:5px;overflow:hidden;">
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);display:flex;align-items:center;justify-content:center;position:relative;">
+                <span style="position:absolute;top:4px;right:6px;font-family:monospace;font-size:0.45rem;color:#0ff;background:rgba(0,0,0,0.85);padding:2px 6px;border-radius:2px;">00:12:40</span>
+              </div>
+              <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.65rem;">clip_02.mov</span>
+                <span style="font-size:0.5rem;color:#0ff;background:rgba(0,255,255,0.1);padding:2px 6px;border-radius:2px;">MOV</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">播放器 · 截帧页</div>
+      <div class="mockup-body">
+        <div style="background:#050510;padding:0;font-size:0.72rem;color:#d0d0e8;">
+          <!-- Back -->
+          <div style="padding:14px 20px;font-size:0.65rem;color:#6a6a8a;">
+            ← 返回视频库
+          </div>
+          <!-- Video stage -->
+          <div style="aspect-ratio:16/9;background:#000;margin:0 16px;border:1px solid rgba(255,45,120,0.15);border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+            <div style="font-size:2rem;color:#ff2d78;opacity:0.25;">&#9654;</div>
+            <!-- Top HUD -->
+            <div style="position:absolute;top:8px;left:12px;right:12px;display:flex;justify-content:space-between;">
+              <span style="font-family:monospace;font-size:0.6rem;color:#0ff;background:rgba(0,0,0,0.8);padding:2px 8px;border-radius:2px;">00:01:23:15</span>
+              <span style="width:40px;height:2px;background:#ff2d78;align-self:center;opacity:0.5;"></span>
+            </div>
+            <!-- Bottom controls -->
+            <div style="position:absolute;bottom:8px;left:12px;right:12px;display:flex;gap:2px;align-items:flex-end;">
+              <div style="flex:1;height:20px;background:linear-gradient(0deg,rgba(255,45,120,0.15),transparent);border-radius:1px;"></div>
+            </div>
+          </div>
+          <!-- Actions -->
+          <div style="display:flex;gap:8px;padding:14px 20px;">
+            <span style="padding:7px 16px;border:1px solid rgba(255,45,120,0.3);border-radius:3px;color:#ff2d78;font-size:0.65rem;">&#9674; 截取当前帧</span>
+            <span style="padding:7px 16px;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.4);border-radius:3px;color:#0ff;font-size:0.65rem;">&#9783; 批量截帧</span>
+          </div>
+          <!-- Frame grid -->
+          <div style="margin:0 16px 16px;border:1px solid rgba(0,255,255,0.1);border-radius:4px;overflow:hidden;">
+            <div style="padding:8px 14px;background:rgba(0,255,255,0.04);border-bottom:1px solid rgba(0,255,255,0.1);display:flex;justify-content:space-between;font-size:0.6rem;">
+              <span><span style="font-family:monospace;color:#0ff;">24</span> 帧</span>
+              <span style="color:#ff2d78;">已选 <span style="font-family:monospace;">8</span></span>
+              <span style="color:#0ff;cursor:pointer;">全选</span>
+              <span style="padding:3px 10px;background:rgba(0,255,255,0.12);border:1px solid #0ff;border-radius:2px;color:#0ff;font-size:0.55rem;">下载ZIP</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:12px;">
+              <div style="aspect-ratio:16/9;background:rgba(255,45,120,0.08);border:1px solid #ff2d78;border-radius:2px;position:relative;box-shadow:0 0 8px rgba(255,45,120,0.15);">
+                <div style="position:absolute;top:3px;right:3px;width:12px;height:12px;background:#ff2d78;border-radius:1px;display:flex;align-items:center;justify-content:center;font-size:0.4rem;color:#fff;">&#10003;</div>
+                <span style="position:absolute;bottom:2px;left:4px;font-family:monospace;font-size:0.45rem;color:#ff2d78;">00:05</span>
+              </div>
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.04);border-radius:2px;position:relative;">
+                <span style="position:absolute;bottom:2px;left:4px;font-family:monospace;font-size:0.45rem;color:#5a4a78;">00:10</span>
+              </div>
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.04);border-radius:2px;position:relative;">
+                <span style="position:absolute;bottom:2px;left:4px;font-family:monospace;font-size:0.45rem;color:#5a4a78;">00:15</span>
+              </div>
+              <div style="aspect-ratio:16/9;background:rgba(0,255,255,0.06);border:1px solid #0ff;border-radius:2px;position:relative;box-shadow:0 0 8px rgba(0,255,255,0.1);">
+                <div style="position:absolute;top:3px;right:3px;width:12px;height:12px;background:#0ff;border-radius:1px;display:flex;align-items:center;justify-content:center;font-size:0.4rem;color:#000;">&#10003;</div>
+                <span style="position:absolute;bottom:2px;left:4px;font-family:monospace;font-size:0.45rem;color:#0ff;">00:20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>三、动效与交互</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px;">
+    <div style="background:rgba(255,45,120,0.05);border:1px solid rgba(255,45,120,0.15);border-radius:6px;padding:16px;">
+      <div class="label" style="color:#ff2d78;">页面加载</div>
+      <p style="font-size:0.8rem;color:#b0b8d0;margin:8px 0 0;">conic-gradient 背景缓慢旋转（60s一圈）、扫描线呼吸（3s 周期）、卡片交错入场（stagger 50ms）</p>
+    </div>
+    <div style="background:rgba(0,255,255,0.05);border:1px solid rgba(0,255,255,0.15);border-radius:6px;padding:16px;">
+      <div class="label" style="color:#0ff;">悬浮效果</div>
+      <p style="font-size:0.8rem;color:#b0b8d0;margin:8px 0 0;">卡片悬浮时边框辉光增强 + 微上浮（4px）、霓虹 box-shadow 呼吸、选中帧的双色闪边</p>
+    </div>
+    <div style="background:rgba(189,0,255,0.05);border:1px solid rgba(189,0,255,0.15);border-radius:6px;padding:16px;">
+      <div class="label" style="color:#bd00ff;">进度与状态</div>
+      <p style="font-size:0.8rem;color:#b0b8d0;margin:8px 0 0;">上传进度条渐变（粉→青→紫）、扫描进度使用 HUD 扫描线动画、完成状态用翠绿脉冲</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>四、修改范围总结</h3>
+  <div style="background:rgba(0,255,255,0.05);border:1px solid rgba(0,255,255,0.2);border-radius:8px;padding:20px;margin-top:12px;">
+    <table style="width:100%;font-size:0.82rem;color:#c0c8d8;border-collapse:collapse;">
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;font-family:monospace;color:#0ff;">index.html</td>
+        <td style="padding:8px 0;">更新页面标题、Google Fonts 引用</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;font-family:monospace;color:#0ff;">App.vue</td>
+        <td style="padding:8px 0;">:root CSS 变量全面替换（背景/文字/强调色/阴影/圆角）、conic 背景动画、header 重设计、Logo 霓虹效果</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;font-family:monospace;color:#0ff;">VideoList.vue</td>
+        <td style="padding:8px 0;">新增 Hero 区（标签行+标题+装饰线）、卡片从3列改2列大卡、增加格式标签、时间码覆盖层、上传按钮移至 header</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:8px 0;font-family:monospace;color:#0ff;">VideoPlayer.vue</td>
+        <td style="padding:8px 0;">视频舞台 HUD 时间码、操作按钮四色区分、帧选取网格霓虹边框、选中帧双色辉光、进度条霓虹渐变</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 0;font-family:monospace;color:#00ff88;">功能代码</td>
+        <td style="padding:8px 0;">&lt;script setup&gt; 代码不变，所有 API 调用、状态管理、交互逻辑保持不变</td>
+      </tr>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<h2>VideoFlow 前端重设计 — 风格方向</h2>
+<p class="subtitle">当前界面过于朴素，需要更具辨识度的视觉风格。以下是三个方向，点击选择一个你喜欢的。</p>
+
+<div class="cards" data-multiselect>
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:linear-gradient(160deg, #0a0a0b 0%, #1a1410 40%, #0d0b08 100%); padding:24px; min-height:200px; font-family:Georgia,serif; color:#e8e5dd; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-80px; right:-60px; width:300px; height:300px; background:radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);"></div>
+        <div style="position:absolute; bottom:-40px; left:-40px; width:200px; height:200px; background:radial-gradient(circle, rgba(180,130,50,0.08) 0%, transparent 70%);"></div>
+        <div style="position:relative; z-index:1;">
+          <div style="font-size:1.8rem; letter-spacing:-0.02em; margin-bottom:4px;">&#9670; Video<span style="color:#c9a84c;">Flow</span></div>
+          <div style="font-size:0.65rem; color:#6b6863; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px;">Private Screening Room</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div style="aspect-ratio:16/9; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#c9a84c;">&#9654;</div>
+            <div style="aspect-ratio:16/9; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:3px;"></div>
+            <div style="aspect-ratio:16/9; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:3px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · 放映室</h3>
+      <p>在现有暗色基础上深化——加入暖色光晕、更强的电影隐喻、不对称布局。像是走进一间私人放映厅，暗金灯光、天鹅绒般的质感。偏优雅克制。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:linear-gradient(160deg, #08090c 0%, #0c0e14 30%, #0a0c10 100%); padding:24px; min-height:200px; font-family:Georgia,serif; color:#e0e0e0; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,180,255,0.02) 2px, rgba(0,180,255,0.02) 4px);"></div>
+        <div style="position:absolute; top:20px; right:0; width:2px; height:60px; background:linear-gradient(180deg, transparent, #00b4d8, transparent);"></div>
+        <div style="position:relative; z-index:1;">
+          <div style="font-size:1.8rem; letter-spacing:-0.02em; margin-bottom:4px;">&#9670; Video<span style="color:#00b4d8;">Flow</span></div>
+          <div style="font-size:0.65rem; color:#666; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px;">Color Grading Suite</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div style="aspect-ratio:16/9; background:rgba(0,180,216,0.08); border:1px solid rgba(0,180,216,0.2); border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#00b4d8;">&#9654;</div>
+            <div style="aspect-ratio:16/9; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:3px;"></div>
+            <div style="aspect-ratio:16/9; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:3px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · 调色台</h3>
+      <p>冷色调科技感——蓝青色替代金色，扫描线、波形图纹理、HUD 元素。像专业调色/剪辑软件的监看界面。更具未来感与工具属性。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#f5f0e8; padding:24px; min-height:200px; font-family:Georgia,serif; color:#2c2416; position:relative; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2220%22 cy=%2230%22 r=%221%22 fill=%22rgba(0,0,0,0.03)%22/></svg>'); background-size:80px;"></div>
+        <div style="position:relative; z-index:1;">
+          <div style="font-size:1.8rem; letter-spacing:-0.02em; margin-bottom:4px;">&#9670; Video<span style="color:#8b6914;">Flow</span></div>
+          <div style="font-size:0.65rem; color:#9b8c7a; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:24px;">Film Archive</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div style="aspect-ratio:16/9; background:rgba(139,105,20,0.08); border:1px solid rgba(139,105,20,0.3); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#8b6914;">&#9654;</div>
+            <div style="aspect-ratio:16/9; background:rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.08); border-radius:2px;"></div>
+            <div style="aspect-ratio:16/9; background:rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.08); border-radius:2px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · 胶片档案</h3>
+      <p>暖纸底色，棕色与深褐替代纯黑。像是老式胶片档案室——牛皮纸标签、35mm 胶片齿孔纹理、活版印刷感。温暖、人文、有质感。</p>
+    </div>
+  </div>
+</div>

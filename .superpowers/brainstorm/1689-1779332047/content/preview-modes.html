@@ -1,0 +1,161 @@
+<h2>帧预览 · 三种交互方式对比</h2>
+<p class="subtitle">霓虹赛博风格下的帧放大预览效果</p>
+
+<div class="cards">
+  <!-- A: 区域分离 -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#050510;padding:20px;color:#d0d0e8;font-size:0.78rem;position:relative;overflow:hidden;min-height:300px;">
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%, rgba(255,0,128,0.015) 0deg, rgba(0,255,255,0.015) 90deg, rgba(128,0,255,0.015) 180deg, rgba(0,255,128,0.015) 270deg, rgba(255,0,128,0.015) 360deg);"></div>
+        <div style="position:relative;z-index:1;">
+          <!-- 4 frame cells -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="aspect-ratio:16/9;background:rgba(0,255,255,0.06);border:1px solid #ff2d78;border-radius:4px;position:relative;overflow:hidden;box-shadow:0 0 10px rgba(255,45,120,0.15);cursor:pointer;">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff2d78;font-size:1rem;opacity:0.4;">&#9654;</div>
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;background:#ff2d78;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:#fff;cursor:pointer;z-index:3;">&#10003;</div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#ff2d78;">00:05.0</div>
+              <div style="position:absolute;inset:0;background:rgba(255,45,120,0.1);z-index:1;pointer-events:none;"></div>
+              <!-- 提示标注 -->
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;">
+                <span style="background:rgba(0,0,0,0.8);color:#0ff;padding:2px 8px;border-radius:2px;font-size:0.5rem;border:1px solid #0ff;">点击图片→预览</span>
+              </div>
+              <div style="position:absolute;top:6px;right:30px;z-index:4;pointer-events:none;">
+                <span style="background:rgba(0,0,0,0.8);color:#ff2d78;padding:2px 6px;border-radius:2px;font-size:0.45rem;border:1px solid #ff2d78;">点击✓→选中</span>
+              </div>
+            </div>
+            <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.02);border:1px solid rgba(0,255,255,0.12);border-radius:4px;position:relative;overflow:hidden;">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0ff;font-size:1rem;opacity:0.2;">&#9654;</div>
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;border:2px solid rgba(255,255,255,0.15);border-radius:2px;background:rgba(0,0,0,0.5);"></div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#5a4a78;">00:10.0</div>
+            </div>
+          </div>
+          <!-- 预览弹窗 -->
+          <div style="position:relative;border:1px solid rgba(0,255,255,0.2);border-radius:6px;overflow:hidden;background:#0a0a18;box-shadow:0 0 30px rgba(255,45,120,0.1);">
+            <div style="padding:8px 14px;background:rgba(0,255,255,0.04);border-bottom:1px solid rgba(0,255,255,0.1);display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-family:monospace;font-size:0.65rem;color:#0ff;">帧预览 · 00:05.0</span>
+                <span style="font-size:0.55rem;color:#5a4a78;">1 / 24</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <span style="font-size:0.7rem;color:#0ff;">&#9664; &#9654;</span>
+                <span style="font-size:0.8rem;color:#ff2d78;">&#10005;</span>
+              </div>
+            </div>
+            <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,45,120,0.08),rgba(0,255,255,0.04));display:flex;align-items:center;justify-content:center;">
+              <span style="color:#ff2d78;font-size:2rem;opacity:0.3;">&#9654;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · 区域分离</h3>
+      <p>点击图片/缩略图区域 → 打开预览<br>点击右上角 ✓ 勾选框 → 选中/取消<br>两个操作区域互不干扰</p>
+    </div>
+  </div>
+
+  <!-- B: 悬浮按钮 -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#050510;padding:20px;color:#d0d0e8;font-size:0.78rem;position:relative;overflow:hidden;min-height:300px;">
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%, rgba(255,0,128,0.015) 0deg, rgba(0,255,255,0.015) 90deg, rgba(128,0,255,0.015) 180deg, rgba(0,255,128,0.015) 270deg, rgba(255,0,128,0.015) 360deg);"></div>
+        <div style="position:relative;z-index:1;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="aspect-ratio:16/9;background:rgba(0,255,255,0.06);border:1px solid #ff2d78;border-radius:4px;position:relative;overflow:hidden;box-shadow:0 0 10px rgba(255,45,120,0.15);">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff2d78;font-size:1rem;opacity:0.4;">&#9654;</div>
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;background:#ff2d78;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:#fff;">&#10003;</div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#ff2d78;">00:05.0</div>
+              <!-- 悬浮预览按钮 -->
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:rgba(0,0,0,0.7);border:1px solid #0ff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 0 12px rgba(0,255,255,0.3);">
+                <span style="font-size:0.9rem;color:#0ff;">&#128269;</span>
+              </div>
+              <div style="position:absolute;top:6px;left:6px;z-index:4;pointer-events:none;">
+                <span style="background:rgba(0,0,0,0.8);color:#0ff;padding:2px 6px;border-radius:2px;font-size:0.45rem;border:1px solid #0ff;">悬浮时出现</span>
+              </div>
+            </div>
+            <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.02);border:1px solid rgba(0,255,255,0.12);border-radius:4px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;border:2px solid rgba(255,255,255,0.15);border-radius:2px;background:rgba(0,0,0,0.5);"></div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#5a4a78;">00:10.0</div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:0.6rem;color:#5a4a78;padding:8px;">
+            点击卡片其他位置 → 选中 &nbsp;|&nbsp; 点击🔍按钮 → 预览
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · 悬浮按钮</h3>
+      <p>鼠标悬浮帧缩略图时，中央出现🔍放大按钮<br>点击🔍 → 打开预览<br>点击卡片其他区域 → 选中/取消<br>手机上按钮始终显示</p>
+    </div>
+  </div>
+
+  <!-- C: 双击预览 -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#050510;padding:20px;color:#d0d0e8;font-size:0.78rem;position:relative;overflow:hidden;min-height:300px;">
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%, rgba(255,0,128,0.015) 0deg, rgba(0,255,255,0.015) 90deg, rgba(128,0,255,0.015) 180deg, rgba(0,255,128,0.015) 270deg, rgba(255,0,128,0.015) 360deg);"></div>
+        <div style="position:relative;z-index:1;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="aspect-ratio:16/9;background:rgba(0,255,255,0.06);border:1px solid #ff2d78;border-radius:4px;position:relative;overflow:hidden;box-shadow:0 0 10px rgba(255,45,120,0.15);">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff2d78;font-size:1rem;opacity:0.4;">&#9654;</div>
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;background:#ff2d78;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:0.5rem;color:#fff;">&#10003;</div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#ff2d78;">00:05.0</div>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;">
+                <span style="background:rgba(0,0,0,0.8);color:#ff2d78;padding:2px 8px;border-radius:2px;font-size:0.5rem;border:1px solid #ff2d78;">双击 → 预览</span>
+              </div>
+            </div>
+            <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.02);border:1px solid rgba(0,255,255,0.12);border-radius:4px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;border:2px solid rgba(255,255,255,0.15);border-radius:2px;background:rgba(0,0,0,0.5);"></div>
+              <div style="position:absolute;bottom:4px;left:6px;font-family:monospace;font-size:0.5rem;color:#5a4a78;">00:10.0</div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:0.6rem;color:#5a4a78;padding:8px;">
+            单击 → 选中 &nbsp;|&nbsp; 双击 → 预览
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · 双击预览</h3>
+      <p>保持现有单击选中行为不变<br>双击帧缩略图 → 打开预览<br>最简洁，但用户可能不知道可以双击</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>预览弹窗（三种方案共用）</h3>
+  <div class="mockup">
+    <div class="mockup-header">全屏预览弹窗 · 霓虹赛博风格</div>
+    <div class="mockup-body">
+      <div style="background:rgba(5,5,16,0.95);padding:0;color:#d0d0e8;font-size:0.78rem;position:relative;overflow:hidden;min-height:260px;border:1px solid rgba(255,45,120,0.15);border-radius:8px;">
+        <!-- 顶栏 -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(0,255,255,0.1);background:rgba(0,255,255,0.03);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:6px;height:6px;background:#ff2d78;border-radius:50%;box-shadow:0 0 6px #ff2d78;"></span>
+            <span style="font-family:monospace;font-size:0.68rem;color:#0ff;">帧预览 · 00:05.0</span>
+            <span style="font-family:monospace;font-size:0.58rem;color:#5a4a78;">3 / 24</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-family:monospace;font-size:0.58rem;color:#5a4a78;">← → 切换 · Esc 关闭</span>
+            <span style="font-size:1rem;color:#ff2d78;cursor:pointer;line-height:1;">&#10005;</span>
+          </div>
+        </div>
+        <!-- 大图区 -->
+        <div style="padding:16px 24px;">
+          <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,45,120,0.1),rgba(0,255,255,0.05));border:1px solid rgba(0,255,255,0.12);border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;">
+            <span style="color:#ff2d78;font-size:3rem;opacity:0.25;">&#9654;</span>
+            <!-- 左右箭头 -->
+            <span style="position:absolute;left:12px;font-size:1.5rem;color:#0ff;opacity:0.5;">&#9664;</span>
+            <span style="position:absolute;right:12px;font-size:1.5rem;color:#0ff;opacity:0.5;">&#9654;</span>
+          </div>
+        </div>
+        <!-- 底栏 -->
+        <div style="padding:8px 18px;border-top:1px solid rgba(0,255,255,0.1);display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.6rem;color:#5a4a78;">file: frame_0003_5.00.jpg</span>
+          <span style="padding:4px 10px;border:1px solid #ff2d78;border-radius:3px;font-size:0.6rem;color:#ff2d78;cursor:pointer;box-shadow:0 0 8px rgba(255,45,120,0.1);">下载此帧</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

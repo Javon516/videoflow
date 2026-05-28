@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoFlow · 暖金流体</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   暖金色系 CSS 变量 — 呼应流体背景的暖米/金色调
+   ======================================== */
+:root {
+  --bg-deep: #0f0f0f;
+  --bg-elevated: rgba(24, 22, 18, 0.38);
+  --bg-card: rgba(26, 23, 19, 0.32);
+  --bg-card-hover: rgba(32, 28, 22, 0.4);
+
+  /* 文字 — 暖白系 */
+  --text-primary: #f0e8d8;
+  --text-secondary: #a09888;
+  --text-muted: #706858;
+
+  /* 强调色 — 暖金/琥珀/玫瑰金 */
+  --accent-gold: #d4a853;
+  --accent-amber: #e8b84b;
+  --accent-rosegold: #c9a07c;
+  --accent-warm: #d4a853;
+  --accent: var(--accent-gold);
+
+  --accent-glow: rgba(212, 168, 83, 0.1);
+  --accent-glow-strong: rgba(212, 168, 83, 0.18);
+
+  --success: #8cb880;
+  --danger: #c88070;
+
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --border-active: rgba(212, 168, 83, 0.25);
+
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  --font-display: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.02), 0 4px 20px rgba(0,0,0,0.5);
+  --shadow-elevated: 0 1px 0 rgba(212,168,83,0.04), 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-gold: 0 0 14px rgba(212, 168, 83, 0.12);
+  --transition: 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: crosshair;
+}
+
+/* ========================================
+   Canvas 流体背景层 (完全照搬 test.html)
+   ======================================== */
+#fluidCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ========================================
+   UI 层
+   ======================================== */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.app-shell > * { pointer-events: auto; }
+
+/* ---- Header ---- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  background: rgba(15, 15, 15, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(212, 168, 83, 0.5);
+  animation: dot-pulse 3s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 4px rgba(212, 168, 83, 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 10px rgba(212, 168, 83, 0.6); }
+}
+
+.logo-accent {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--accent-gold);
+  background: rgba(212, 168, 83, 0.05);
+  border-color: rgba(212, 168, 83, 0.12);
+}
+
+/* ---- Main ---- */
+.app-main {
+  flex: 1;
+  padding: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---- Hero ---- */
+.hero {
+  margin-bottom: 40px;
+}
+
+.hero-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber), var(--accent-rosegold), var(--accent-amber), var(--accent-gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.hero-sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius);
+  color: var(--accent-gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 0 12px var(--accent-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212,168,83,0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.upload-btn:hover::before { opacity: 1; }
+
+.upload-btn:hover {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 22px var(--accent-glow-strong), 0 0 40px rgba(212, 168, 83, 0.05);
+}
+
+.hero-divider {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber), var(--accent-rosegold));
+  border-radius: 1px;
+}
+
+/* ---- Video Grid ---- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.video-card {
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg-card);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color var(--transition), box-shadow var(--transition);
+  animation: card-rise 0.5s ease both;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-elevated), var(--shadow-gold);
+}
+
+/* Thumb */
+.card-thumb {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: rgba(18, 16, 13, 0.5);
+  overflow: hidden;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-card:hover .card-thumb img { transform: scale(1.03); }
+
+.thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-placeholder svg { opacity: 0.08; color: var(--text-muted); }
+
+.thumb-timecode {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  background: rgba(15, 15, 15, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  z-index: 2;
+  border: 1px solid rgba(212, 168, 83, 0.1);
+}
+
+.card-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--accent-gold), var(--accent-amber), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.video-card:hover .card-spine { opacity: 1; }
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15,15,15,0.5);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.video-card:hover .card-overlay { opacity: 1; }
+
+.overlay-play {
+  font-size: 2.6rem;
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 10px rgba(212, 168, 83, 0.35));
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover .overlay-play { transform: scale(1.1); }
+
+/* Card info */
+.card-info {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card-filename {
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-format {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  background: rgba(212, 168, 83, 0.06);
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 168, 83, 0.12);
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+/* ========================================
+   播放页
+   ======================================== */
+.section-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 36px 0 14px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  margin-bottom: 18px;
+  transition: color var(--transition);
+}
+.back-link:hover { color: var(--text-primary); }
+
+.video-stage {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: rgba(18,16,13,0.45);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.hud-top {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+}
+
+.hud-timecode {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  background: rgba(15,15,15,0.65);
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(212,168,83,0.1);
+}
+
+.hud-rec {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--danger);
+  letter-spacing: 0.06em;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(212, 168, 83, 0.2);
+  border-style: solid;
+  z-index: 3;
+}
+.hud-corner--tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.hud-corner--tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+.hud-corner--bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+.hud-corner--br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+.video-stage-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.video-stage-inner svg { opacity: 0.08; }
+
+/* Player meta */
+.player-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.meta-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.meta-duration {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.player-actions { display: flex; gap: 10px; flex-shrink: 0; }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+
+.action-btn--primary {
+  background: transparent;
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+.action-btn--primary:hover {
+  background: rgba(212,168,83,0.06);
+  box-shadow: 0 0 18px var(--accent-glow-strong);
+}
+
+.action-btn--secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+.action-btn--secondary:hover {
+  background: rgba(212,168,83,0.04);
+  border-color: rgba(212,168,83,0.2);
+  color: var(--accent-gold);
+}
+
+/* Batch panel */
+.batch-panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.batch-controls {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.batch-field { display: flex; flex-direction: column; gap: 4px; }
+.batch-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.batch-input {
+  padding: 8px 12px;
+  background: rgba(18,16,13,0.5);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  width: 80px;
+  transition: border-color var(--transition);
+}
+.batch-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212,168,83,0.06);
+}
+.batch-unit { font-size: 0.72rem; color: var(--text-muted); }
+.batch-go {
+  padding: 9px 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+  border: none;
+  color: #1a1814;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.batch-go:hover { box-shadow: 0 4px 18px var(--accent-glow-strong); }
+
+/* Frame section */
+.frame-section {
+  padding: 20px;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.frame-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.frame-section-title { font-size: 0.85rem; font-weight: 600; }
+.frame-section-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.frame-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.frame-cell {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: rgba(18,16,13,0.4);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.frame-cell:hover { border-color: var(--border-hover); }
+.frame-cell.selected {
+  border-color: var(--accent-gold);
+  background: rgba(212, 168, 83, 0.06);
+  box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.1) inset;
+}
+
+.frame-cell-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.frame-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(15,15,15,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.48rem;
+  z-index: 3;
+  transition: all var(--transition);
+}
+.frame-cell.selected .frame-check {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #1a1814;
+}
+
+.frame-timecode {
+  position: absolute;
+  bottom: 4px;
+  left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  color: var(--text-muted);
+}
+
+/* Preview modal */
+.preview-overlay {
+  margin-top: 24px;
+  padding: 40px;
+  background: rgba(15,15,15,0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.preview-modal {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(22,20,16,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212,168,83,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+
+.preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+}
+
+.preview-info { display: flex; align-items: center; gap: 14px; }
+
+.preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 6px rgba(212,168,83,0.4);
+}
+
+.preview-label { font-size: 0.95rem; font-weight: 600; color: var(--accent-gold); }
+.preview-timecode { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
+.preview-counter { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.preview-hint { font-size: 0.8rem; color: var(--text-secondary); }
+
+.preview-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  line-height: 1;
+}
+.preview-close:hover {
+  background: rgba(200,128,112,0.1);
+  border-color: rgba(200,128,112,0.2);
+  color: var(--danger);
+}
+
+.preview-stage { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+
+.preview-image-wrap {
+  flex: 1;
+  aspect-ratio: 16/9;
+  background: rgba(18,16,13,0.4);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-image-wrap svg { opacity: 0.06; color: var(--text-muted); }
+
+.preview-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  line-height: 1;
+}
+.preview-arrow:hover {
+  background: rgba(212,168,83,0.08);
+  border-color: rgba(212,168,83,0.2);
+  color: var(--accent-gold);
+}
+
+.preview-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+}
+.preview-filename { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+
+.preview-download {
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.preview-download:hover {
+  background: rgba(212,168,83,0.08);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* ---- 对比区域 ---- */
+.comparison {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.comparison h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 18px; color: var(--text-secondary); }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.compare-col h3 { font-size: 0.78rem; font-weight: 600; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.compare-col.old h3 { color: #ff2d78; }
+.compare-col.new h3 { color: var(--accent-gold); }
+
+.compare-card {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.76rem;
+  border: 1px solid var(--border);
+}
+.old .compare-card { background: rgba(14,14,32,0.5); border-color: rgba(255,45,120,0.1); }
+.new .compare-card { background: rgba(22,20,16,0.5); border-color: rgba(212,168,83,0.1); }
+
+.compare-swatch { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.swatch { width: 22px; height: 22px; border-radius: 4px; }
+
+.video-card:nth-child(1) { animation-delay: 0s; }
+.video-card:nth-child(2) { animation-delay: 0.06s; }
+.video-card:nth-child(3) { animation-delay: 0.12s; }
+.video-card:nth-child(4) { animation-delay: 0.18s; }
+</style>
+</head>
+<body>
+
+<!-- Canvas 流体背景 -->
+<canvas id="fluidCanvas"></canvas>
+
+<!-- UI 层 -->
+<div class="app-shell">
+
+  <header class="app-header">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      Video<span class="logo-accent">Flow</span>
+    </a>
+    <nav><a href="#" class="nav-link">视频库</a></nav>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <p class="hero-label">Video Frame Extraction Suite</p>
+      <h1 class="hero-title">视频库</h1>
+      <p class="hero-sub">拖拽文件到页面 · 在线播放 · 智能截帧</p>
+      <div class="hero-actions">
+        <label class="upload-btn"><span>&#10514;</span><span>上传视频</span></label>
+      </div>
+      <div class="hero-divider"></div>
+    </div>
+
+    <!-- ===== 卡片网格 ===== -->
+    <div class="video-grid">
+      <a href="#" class="video-card">
+        <div class="card-thumb">
+          <div class="thumb-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="thumb-timecode">02:35</div>
+          <div class="card-spine"></div>
+          <div class="card-overlay"><span class="overlay-play">&#9654;</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-filename">demo-footage-2024.mp4</span>
+          <span class="card-format">MP4</span>
+        </div>
+      </a>
+      <a href="#" class="video-card">
+        <div class="card-thumb">
+          <div class="thumb-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="thumb-timecode">01:22</div>
+          <div class="card-spine"></div>
+          <div class="card-overlay"><span class="overlay-play">&#9654;</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-filename">cinematic-broll.mkv</span>
+          <span class="card-format">MKV</span>
+        </div>
+      </a>
+      <a href="#" class="video-card">
+        <div class="card-thumb">
+          <div class="thumb-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="thumb-timecode">00:48</div>
+          <div class="card-spine"></div>
+          <div class="card-overlay"><span class="overlay-play">&#9654;</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-filename">timelapse-sunset.avi</span>
+          <span class="card-format">AVI</span>
+        </div>
+      </a>
+      <a href="#" class="video-card">
+        <div class="card-thumb">
+          <div class="thumb-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="thumb-timecode">03:14</div>
+          <div class="card-spine"></div>
+          <div class="card-overlay"><span class="overlay-play">&#9654;</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-filename">interview-clip-a.mp4</span>
+          <span class="card-format">MP4</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- ===== 播放页 ===== -->
+    <p class="section-label">播放 & 截帧页面</p>
+
+    <a href="#" class="back-link">&larr; 返回视频库</a>
+
+    <div class="video-stage">
+      <div class="hud-top">
+        <span class="hud-timecode">00:00:00:00</span>
+        <span class="hud-rec">&#9670; REC</span>
+      </div>
+      <div class="hud-corner hud-corner--tl"></div>
+      <div class="hud-corner hud-corner--tr"></div>
+      <div class="hud-corner hud-corner--bl"></div>
+      <div class="hud-corner hud-corner--br"></div>
+      <div class="video-stage-inner">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="5,3 19,12 5,21"/></svg>
+        <span>视频播放区域</span>
+      </div>
+    </div>
+
+    <div class="player-meta">
+      <div class="meta-left">
+        <h1 class="meta-title">demo-footage-2024.mp4</h1>
+        <span class="meta-duration">时长 02:35</span>
+      </div>
+      <div class="player-actions">
+        <button class="action-btn action-btn--primary"><span>&#9674;</span><span>截取当前帧</span></button>
+        <button class="action-btn action-btn--secondary"><span>&#9783;</span><span>批量截帧</span></button>
+      </div>
+    </div>
+
+    <div class="batch-panel">
+      <div class="batch-controls">
+        <div class="batch-field"><span class="batch-label">帧间隔</span><input class="batch-input" value="30"></div>
+        <span class="batch-unit" style="margin-top:18px">帧</span>
+        <div class="batch-field"><span class="batch-label">限制数量</span><input class="batch-input" value="100"></div>
+        <button class="batch-go">开始截取</button>
+      </div>
+    </div>
+
+    <div class="frame-section">
+      <div class="frame-section-header">
+        <span class="frame-section-title">截取结果</span>
+        <span class="frame-section-count">24 帧</span>
+      </div>
+      <div class="frame-grid">
+        <div class="frame-cell selected">
+          <div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="frame-check">&#10003;</div>
+          <div class="frame-timecode">00:00.0</div>
+        </div>
+        <div class="frame-cell"><div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="frame-check"></div><div class="frame-timecode">00:01.0</div></div>
+        <div class="frame-cell"><div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="frame-check"></div><div class="frame-timecode">00:02.5</div></div>
+        <div class="frame-cell"><div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="frame-check"></div><div class="frame-timecode">00:03.5</div></div>
+        <div class="frame-cell"><div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="frame-check"></div><div class="frame-timecode">00:04.5</div></div>
+        <div class="frame-cell"><div class="frame-cell-inner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="frame-check"></div><div class="frame-timecode">00:05.5</div></div>
+      </div>
+    </div>
+
+    <!-- ===== 预览弹窗 ===== -->
+    <p class="section-label">帧预览弹窗</p>
+    <div class="preview-overlay">
+      <div class="preview-modal">
+        <div class="preview-topbar">
+          <div class="preview-info">
+            <span class="preview-dot"></span>
+            <span class="preview-label">帧预览</span>
+            <span class="preview-timecode">00:05.0</span>
+            <span class="preview-counter">3 / 24</span>
+          </div>
+          <span class="preview-hint">&#8592; &#8594; 切换 · Esc 关闭</span>
+          <button class="preview-close">&times;</button>
+        </div>
+        <div class="preview-stage">
+          <button class="preview-arrow">&lsaquo;</button>
+          <div class="preview-image-wrap">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <button class="preview-arrow">&rsaquo;</button>
+        </div>
+        <div class="preview-bottombar">
+          <span class="preview-filename">frame_0003_5.00.jpg</span>
+          <button class="preview-download">下载此帧</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 对比 ===== -->
+    <div class="comparison">
+      <h2>&#9670; 配色对比</h2>
+      <div class="compare-grid">
+        <div class="compare-col old">
+          <h3><span style="color:#ff2d78;font-weight:600;font-size:0.7rem">原配色</span> · 霓虹赛博</h3>
+          <div class="compare-card">粉红 #ff2d78 — 暖色主强调</div>
+          <div class="compare-card">青 #0ff · 紫 #bd00ff · 绿 #00ff88</div>
+          <div class="compare-card">基底 #050510 · 四色霓虹</div>
+          <div class="compare-card">
+            色彩系统
+            <div class="compare-swatch">
+              <span class="swatch" style="background:#ff2d78"></span>
+              <span class="swatch" style="background:#0ff"></span>
+              <span class="swatch" style="background:#bd00ff"></span>
+              <span class="swatch" style="background:#00ff88"></span>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col new">
+          <h3><span style="color:#d4a853;font-weight:600;font-size:0.7rem">新配色</span> · 暖金流体</h3>
+          <div class="compare-card">暖金 #d4a853 — 呼应扫描线金色</div>
+          <div class="compare-card">琥珀 #e8b84b · 玫瑰金 #c9a07c</div>
+          <div class="compare-card">基底 #0f0f0f · 暖色单系</div>
+          <div class="compare-card">
+            色彩系统
+            <div class="compare-swatch">
+              <span class="swatch" style="background:#d4a853"></span>
+              <span class="swatch" style="background:#e8b84b"></span>
+              <span class="swatch" style="background:#c9a07c"></span>
+              <span class="swatch" style="background:#8cb880"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ========================================
+     Canvas 流体脚本 (完全照搬 test.html)
+     ======================================== -->
+<script>
+const canvas = document.getElementById('fluidCanvas');
+const ctx = canvas.getContext('2d');
+
+let w, h;
+
+function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+let mouseX = w / 2;
+let mouseY = h / 2;
+window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+let t = 0;
+
+function draw() {
+    t += 0.004;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 第一层：水平扫描线波纹
+    for (let y = 0; y < h; y += 3) {
+        const n = Math.sin(y * 0.008 + t) * 0.5
+                + Math.sin(y * 0.003 + t * 1.3) * 0.35
+                + Math.sin(y * 0.015 - t * 0.7) * 0.25;
+        const alpha = 0.03 + Math.abs(n) * 0.06;
+        ctx.fillStyle = `rgba(200,180,150,${alpha})`;
+        ctx.fillRect(0, y, w, 3);
+    }
+
+    // 第二层：鼠标感应光斑 (screen 混合模式)
+    ctx.globalCompositeOperation = 'screen';
+
+    for (let x = 0; x < w; x += 40) {
+        const yn = Math.sin(x * 0.002 + t * 1.7) * 60 + Math.cos(x * 0.005 - t) * 40;
+        let radius = 80 + Math.sin(x * 0.01 + t) * 40;
+        let posX = x;
+        let posY = h * 0.4 + yn;
+
+        const dx = mouseX - posX;
+        const dy = mouseY - posY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 250) {
+            const influence = (250 - dist) / 250;
+            radius += influence * 60;
+            posY -= influence * 40;
+        }
+
+        const gradient = ctx.createRadialGradient(posX, posY, 0, posX, posY, radius);
+        const blobAlpha = 0.02 + Math.abs(Math.sin(x * 0.003 + t)) * 0.03;
+
+        gradient.addColorStop(0, `rgba(180,160,140,${blobAlpha * 2.5})`);
+        gradient.addColorStop(0.5, `rgba(180,160,140,${blobAlpha})`);
+        gradient.addColorStop(1, `rgba(180,160,140,0)`);
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(posX, posY, radius, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>

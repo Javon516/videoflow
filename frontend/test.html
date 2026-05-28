@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas 流体波纹与交互光斑动画</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0f0f0f; /* 深色背景更好地衬托流体光效与半透明扫描线 */
+            height: 100vh;
+            cursor: crosshair; /* 提示这里可以交互 */
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fluidCanvas"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('fluidCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let w, h;
+        
+        // 1. 高清屏幕适配 (DPR)
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // 2. 鼠标交互中心点记录
+        let mouseX = w / 2;
+        let mouseY = h / 2;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        let t = 0;
+
+        function draw() {
+            // 缓慢递增时间变量，产生无限循环的平缓流动
+            t += 0.004;
+            
+            // 清空上一帧
+            ctx.clearRect(0, 0, w, h);
+
+            // 默认的混合模式（正常覆盖）
+            ctx.globalCompositeOperation = 'source-over';
+
+            // 【第一层】水平扫描线波纹 —— 多频率 sin 叠加
+            for (let y = 0; y < h; y += 3) {
+                const n = Math.sin(y * 0.008 + t) * 0.5 
+                        + Math.sin(y * 0.003 + t * 1.3) * 0.35 
+                        + Math.sin(y * 0.015 - t * 0.7) * 0.25;
+                const alpha = 0.03 + Math.abs(n) * 0.06;
+                ctx.fillStyle = `rgba(200,180,150,${alpha})`;
+                ctx.fillRect(0, y, w, 3);
+            }
+
+            // 切换混合模式为 screen（滤色/屏幕），让叠加的光斑产生发光效果
+            ctx.globalCompositeOperation = 'screen';
+
+            // 【第二层】缓慢漂移且具有鼠标感应的光斑
+            for (let x = 0; x < w; x += 40) {
+                // 基础位置与半径计算
+                const yn = Math.sin(x * 0.002 + t * 1.7) * 60 + Math.cos(x * 0.005 - t) * 40;
+                let radius = 80 + Math.sin(x * 0.01 + t) * 40;
+                let posX = x;
+                let posY = h * 0.4 + yn;
+                
+                // --- 交互逻辑：计算光斑与鼠标的距离 ---
+                const dx = mouseX - posX;
+                const dy = mouseY - posY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                // 如果鼠标靠近（距离小于 250px），光斑产生膨胀和吸附/上浮反馈
+                if (dist < 250) {
+                    const influence = (250 - dist) / 250; // 影响因子：0 到 1
+                    radius += influence * 60;   // 光斑变大
+                    posY -= influence * 40;     // 光斑向上浮动
+                }
+                // ------------------------------------
+
+                // 绘制径向渐变光斑
+                const gradient = ctx.createRadialGradient(posX, posY, 0, posX, posY, radius);
+                const blobAlpha = 0.02 + Math.abs(Math.sin(x * 0.003 + t)) * 0.03;
+                
+                gradient.addColorStop(0, `rgba(180,160,140,${blobAlpha * 2.5})`);
+                gradient.addColorStop(0.5, `rgba(180,160,140,${blobAlpha})`);
+                gradient.addColorStop(1, `rgba(180,160,140,0)`);
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(posX, posY, radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 循环动画
+            requestAnimationFrame(draw);
+        }
+
+        // 启动动画
+        draw();
+    </script>
+</body>
+</html>

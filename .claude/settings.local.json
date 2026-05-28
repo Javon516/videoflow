@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip list *)",
+      "Bash(cat \"C:\\\\\\\\Users\\\\\\\\86176\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\claude\\\\\\\\C--Users-86176-Desktop-creation-videoflow\\\\\\\\75114982-9146-4562-93d6-b7ed4c8d5f5f\\\\\\\\tasks\\\\\\\\b6cakghw3.output\")",
+      "Bash(find *)"
+    ]
+  }
+}

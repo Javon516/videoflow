@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoFlow · 玻璃态高级暗色</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-root: #080c16;
+  --bg-glass: rgba(15, 23, 42, 0.5);
+  --bg-card: rgba(18, 26, 48, 0.55);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #60a5fa;
+  --accent-strong: #818cf8;
+  --accent-glow: rgba(96, 165, 250, 0.12);
+  --success: #34d399;
+  --danger: #f87171;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-sans: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --transition: 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-root);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 网格点阵背景 */
+.bg-dots {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(148,163,184,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 顶部柔和光晕 */
+.bg-glow {
+  position: fixed;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 600px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(96,165,250,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* 底部辅助光晕 */
+.bg-glow-bottom {
+  position: fixed;
+  bottom: -20%;
+  right: -10%;
+  width: 600px;
+  height: 400px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(129,140,248,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  background: rgba(8, 12, 22, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(96,165,250,0.4);
+}
+
+.logo-accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Main */
+.app-main {
+  padding: 48px;
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 40px;
+}
+
+.hero-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--text-primary) 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.18), rgba(129,140,248,0.14));
+  border: 1px solid rgba(96,165,250,0.25);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  backdrop-filter: blur(8px);
+}
+
+.upload-btn:hover {
+  background: linear-gradient(135deg, rgba(96,165,250,0.28), rgba(129,140,248,0.22));
+  border-color: rgba(129,140,248,0.4);
+  box-shadow: 0 0 20px rgba(96,165,250,0.12);
+}
+
+.upload-icon {
+  font-size: 1.05rem;
+}
+
+.hero-divider {
+  width: 48px;
+  height: 2px;
+  margin-top: 28px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  border-radius: 1px;
+}
+
+/* Video grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Glass card */
+.video-card {
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color var(--transition), box-shadow var(--transition);
+  animation: card-rise 0.5s ease both;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(129,140,248,0.08) inset;
+}
+
+/* Thumb */
+.card-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: rgba(12, 18, 32, 0.6);
+  overflow: hidden;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-card:hover .card-thumb img {
+  transform: scale(1.03);
+}
+
+.thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15,23,42,0.6);
+}
+
+.thumb-placeholder svg {
+  opacity: 0.12;
+  color: var(--text-muted);
+}
+
+.thumb-timecode {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(8,12,22,0.82);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,12,22,0.55);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.video-card:hover .card-overlay { opacity: 1; }
+
+.overlay-play {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(96,165,250,0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(96,165,250,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.video-card:hover .overlay-play {
+  transform: scale(1.08);
+  background: rgba(96,165,250,0.3);
+}
+
+/* Card info */
+.card-info {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.card-filename {
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-format {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+/* ── Player page ── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+
+.back-link:hover { color: var(--text-primary); }
+
+.cinema-box {
+  margin-bottom: 20px;
+}
+
+.video-stage {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: rgba(12,18,32,0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-stage-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.video-stage-inner svg { opacity: 0.15; }
+
+/* Player meta */
+.player-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.meta-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.meta-duration {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.player-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+
+.action-btn--primary {
+  background: linear-gradient(135deg, rgba(96,165,250,0.2), rgba(129,140,248,0.15));
+  border-color: rgba(96,165,250,0.25);
+  color: var(--accent);
+}
+
+.action-btn--primary:hover {
+  background: linear-gradient(135deg, rgba(96,165,250,0.3), rgba(129,140,248,0.25));
+  box-shadow: 0 0 16px rgba(96,165,250,0.1);
+}
+
+.action-btn--secondary {
+  background: rgba(255,255,255,0.03);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.action-btn--secondary:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* Frame grid */
+.frame-section {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.frame-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.frame-section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.frame-section-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.frame-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.frame-cell {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: rgba(12,18,32,0.5);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.frame-cell:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 1px rgba(96,165,250,0.1) inset;
+}
+
+.frame-cell.selected {
+  border-color: var(--accent);
+  background: rgba(96,165,250,0.06);
+  box-shadow: 0 0 0 1px rgba(96,165,250,0.15) inset;
+}
+
+.frame-cell-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.frame-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(8,12,22,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  z-index: 3;
+  transition: all var(--transition);
+}
+
+.frame-cell.selected .frame-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.frame-timecode {
+  position: absolute;
+  bottom: 4px;
+  left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--text-muted);
+}
+
+/* Preview modal */
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8,12,22,0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-modal {
+  width: min(85vw, 900px);
+  background: rgba(18,26,48,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.015);
+}
+
+.preview-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(96,165,250,0.4);
+}
+
+.preview-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.preview-timecode {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.preview-counter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.preview-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.preview-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  line-height: 1;
+}
+
+.preview-close:hover {
+  background: rgba(248,113,113,0.12);
+  border-color: rgba(248,113,113,0.25);
+  color: var(--danger);
+}
+
+.preview-stage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.preview-image-wrap {
+  flex: 1;
+  aspect-ratio: 16/9;
+  background: rgba(12,18,32,0.5);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-image-wrap svg { opacity: 0.1; color: var(--text-muted); }
+
+.preview-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.preview-arrow:hover {
+  background: rgba(96,165,250,0.1);
+  border-color: rgba(96,165,250,0.25);
+  color: var(--accent);
+}
+
+.preview-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.01);
+}
+
+.preview-filename {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.preview-download {
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(129,140,248,0.1));
+  border: 1px solid rgba(96,165,250,0.2);
+  color: var(--accent);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.preview-download:hover {
+  background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(129,140,248,0.18));
+  box-shadow: 0 0 12px rgba(96,165,250,0.1);
+}
+
+/* Batch panel */
+.batch-panel {
+  margin-top: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.batch-controls {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.batch-field { display: flex; flex-direction: column; gap: 4px; }
+
+.batch-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.batch-input {
+  padding: 8px 12px;
+  background: rgba(12,18,32,0.6);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  width: 100px;
+  transition: border-color var(--transition);
+}
+
+.batch-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.08);
+}
+
+.batch-unit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.batch-go {
+  padding: 9px 20px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  border: none;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.batch-go:hover {
+  box-shadow: 0 4px 20px rgba(96,165,250,0.25);
+}
+
+/* Section dividers */
+.section-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 32px 0 14px;
+}
+
+/* Animation delays for cards */
+.video-card:nth-child(1) { animation-delay: 0s; }
+.video-card:nth-child(2) { animation-delay: 0.06s; }
+.video-card:nth-child(3) { animation-delay: 0.12s; }
+.video-card:nth-child(4) { animation-delay: 0.18s; }
+
+/* States */
+.state-box {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* Side-by-side comparison */
+.comparison {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.comparison h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.compare-col h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-col.neon h3 { color: #ff2d78; }
+.compare-col.glass h3 { color: var(--accent); }
+
+.compare-card {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  border: 1px solid var(--border);
+}
+
+.neon .compare-card {
+  background: #0e0e20;
+  border-color: rgba(255,45,120,0.12);
+}
+
+.glass .compare-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+}
+
+.compare-swatch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-dots"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-bottom"></div>
+
+<!-- Header -->
+<header class="app-header">
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Video<span class="logo-accent">Flow</span>
+  </a>
+  <nav>
+    <a href="#" class="nav-link">视频库</a>
+  </nav>
+</header>
+
+<!-- Main Content -->
+<main class="app-main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="hero-label">Video Frame Extraction Suite</p>
+    <h1 class="hero-title">视频库</h1>
+    <p class="hero-sub">拖拽文件到页面 · 在线播放 · 智能截帧</p>
+    <div class="hero-actions">
+      <label class="upload-btn">
+        <span class="upload-icon">&#10514;</span>
+        <span>上传视频</span>
+      </label>
+    </div>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- Video Grid -->
+  <div class="video-grid">
+    <a href="#" class="video-card">
+      <div class="card-thumb">
+        <div class="thumb-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="thumb-timecode">02:35</div>
+        <div class="card-overlay">
+          <div class="overlay-play">&#9654;</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="card-filename">demo-footage-2024.mp4</span>
+        <span class="card-format">MP4</span>
+      </div>
+    </a>
+
+    <a href="#" class="video-card">
+      <div class="card-thumb">
+        <div class="thumb-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="thumb-timecode">01:22</div>
+        <div class="card-overlay">
+          <div class="overlay-play">&#9654;</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="card-filename">cinematic-broll.mkv</span>
+        <span class="card-format">MKV</span>
+      </div>
+    </a>
+
+    <a href="#" class="video-card">
+      <div class="card-thumb">
+        <div class="thumb-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="thumb-timecode">00:48</div>
+        <div class="card-overlay">
+          <div class="overlay-play">&#9654;</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="card-filename">timelapse-sunset.avi</span>
+        <span class="card-format">AVI</span>
+      </div>
+    </a>
+
+    <a href="#" class="video-card">
+      <div class="card-thumb">
+        <div class="thumb-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="thumb-timecode">03:14</div>
+        <div class="card-overlay">
+          <div class="overlay-play">&#9654;</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <span class="card-filename">interview-clip-a.mp4</span>
+        <span class="card-format">MP4</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Player mockup section -->
+  <p class="section-label">播放 & 截帧页面</p>
+
+  <a href="#" class="back-link">&larr; 返回视频库</a>
+
+  <div class="cinema-box">
+    <div class="video-stage">
+      <div class="video-stage-inner">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="5,3 19,12 5,21"/></svg>
+        <span style="font-size:0.8rem">视频播放区域</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="player-meta">
+    <div class="meta-left">
+      <h1 class="meta-title">demo-footage-2024.mp4</h1>
+      <span class="meta-duration">时长 02:35</span>
+    </div>
+    <div class="player-actions">
+      <button class="action-btn action-btn--primary">
+        <span>&#9674;</span>
+        <span>截取当前帧</span>
+      </button>
+      <button class="action-btn action-btn--secondary">
+        <span>&#9783;</span>
+        <span>批量截帧</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Batch Panel -->
+  <div class="batch-panel">
+    <div class="batch-controls">
+      <div class="batch-field">
+        <span class="batch-label">帧间隔</span>
+        <input class="batch-input" value="30" style="width:70px">
+      </div>
+      <div class="batch-field">
+        <span class="batch-unit" style="margin-top:18px">帧</span>
+      </div>
+      <div class="batch-field">
+        <span class="batch-label">限制数量</span>
+        <input class="batch-input" value="100" style="width:70px">
+      </div>
+      <button class="batch-go">开始截取</button>
+    </div>
+  </div>
+
+  <!-- Frame Grid -->
+  <div class="frame-section" style="margin-top:20px">
+    <div class="frame-section-header">
+      <span class="frame-section-title">截取结果</span>
+      <span class="frame-section-count">24 帧</span>
+    </div>
+    <div class="frame-grid">
+      <!-- frame cells with alternating states -->
+      <div class="frame-cell selected">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check">&#10003;</div>
+        <div class="frame-timecode">00:00.0</div>
+      </div>
+      <div class="frame-cell">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check"></div>
+        <div class="frame-timecode">00:01.0</div>
+      </div>
+      <div class="frame-cell">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check"></div>
+        <div class="frame-timecode">00:02.5</div>
+      </div>
+      <div class="frame-cell">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check"></div>
+        <div class="frame-timecode">00:03.5</div>
+      </div>
+      <div class="frame-cell">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check"></div>
+        <div class="frame-timecode">00:04.5</div>
+      </div>
+      <div class="frame-cell">
+        <div class="frame-cell-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="frame-check"></div>
+        <div class="frame-timecode">00:05.5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <p class="section-label">帧预览弹窗</p>
+  <div class="preview-overlay" style="position:relative;z-index:1;background:rgba(8,12,22,0.92);padding:40px;border-radius:var(--radius);border:1px solid var(--border)">
+    <div class="preview-modal" style="margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,0.4)">
+      <div class="preview-topbar">
+        <div class="preview-info">
+          <span class="preview-dot"></span>
+          <span class="preview-label">帧预览</span>
+          <span class="preview-timecode">00:05.0</span>
+          <span class="preview-counter">3 / 24</span>
+        </div>
+        <div class="preview-hint">&#8592; &#8594; 切换 &middot; Esc 关闭</div>
+        <button class="preview-close">&times;</button>
+      </div>
+      <div class="preview-stage">
+        <button class="preview-arrow">&lsaquo;</button>
+        <div class="preview-image-wrap">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <button class="preview-arrow">&rsaquo;</button>
+      </div>
+      <div class="preview-bottombar">
+        <span class="preview-filename">frame_0003_5.00.jpg</span>
+        <button class="preview-download">下载此帧</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison section -->
+  <div class="comparison">
+    <h2>&#9670; 新旧方案对比</h2>
+    <div class="compare-grid">
+      <div class="compare-col neon">
+        <h3>当前 · 霓虹赛博</h3>
+        <div class="compare-card">四色霓虹 (粉/青/紫/绿) 强调色</div>
+        <div class="compare-card">60s 旋转锥形渐变背景</div>
+        <div class="compare-card">扫描线 + 噪点纹理叠加</div>
+        <div class="compare-card">DM Serif Display 衬线标题</div>
+        <div class="compare-card">5px 锐利圆角 · 发光边框</div>
+        <div class="compare-card">HUD 四角装饰 · REC 指示灯</div>
+        <div class="compare-card">
+          色彩系统
+          <div class="compare-swatch">
+            <span class="swatch" style="background:#ff2d78"></span>
+            <span class="swatch" style="background:#0ff"></span>
+            <span class="swatch" style="background:#bd00ff"></span>
+            <span class="swatch" style="background:#00ff88"></span>
+          </div>
+        </div>
+      </div>
+      <div class="compare-col glass">
+        <h3>新方案 · 玻璃态高级暗色</h3>
+        <div class="compare-card">单色蓝靛渐变 (#60a5fa → #818cf8)</div>
+        <div class="compare-card">静态网格点阵 + 柔和径向光晕</div>
+        <div class="compare-card">纯净背景 · 无纹理叠加</div>
+        <div class="compare-card">Inter 无衬线可变字体</div>
+        <div class="compare-card">12px 柔和圆角 · backdrop-filter 玻璃</div>
+        <div class="compare-card">去装饰化 · 内容优先</div>
+        <div class="compare-card">
+          色彩系统
+          <div class="compare-swatch">
+            <span class="swatch" style="background:#60a5fa"></span>
+            <span class="swatch" style="background:#818cf8"></span>
+            <span class="swatch" style="background:#34d399"></span>
+            <span class="swatch" style="background:#f87171"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

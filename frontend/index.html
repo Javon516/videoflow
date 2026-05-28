@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VideoFlow · 视频截帧工作站</title>
+  </head>
+  <body>
+    <canvas id="fluidCanvas"></canvas>
+    <div id="app"></div>
+    <script>
+      const canvas = document.getElementById('fluidCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      let mouseX = w / 2, mouseY = h / 2;
+      window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+      let t = 0;
+      function draw() {
+        t += 0.004;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+        for (let y = 0; y < h; y += 3) {
+          const n = Math.sin(y * 0.008 + t) * 0.5 + Math.sin(y * 0.003 + t * 1.3) * 0.35 + Math.sin(y * 0.015 - t * 0.7) * 0.25;
+          const alpha = 0.03 + Math.abs(n) * 0.06;
+          ctx.fillStyle = 'rgba(200,180,150,' + alpha + ')';
+          ctx.fillRect(0, y, w, 3);
+        }
+        ctx.globalCompositeOperation = 'screen';
+        for (let x = 0; x < w; x += 40) {
+          const yn = Math.sin(x * 0.002 + t * 1.7) * 60 + Math.cos(x * 0.005 - t) * 40;
+          let radius = 80 + Math.sin(x * 0.01 + t) * 40;
+          let posX = x, posY = h * 0.4 + yn;
+          const dx = mouseX - posX, dy = mouseY - posY, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 250) { const influence = (250 - dist) / 250; radius += influence * 60; posY -= influence * 40; }
+          const gradient = ctx.createRadialGradient(posX, posY, 0, posX, posY, radius);
+          const blobAlpha = 0.02 + Math.abs(Math.sin(x * 0.003 + t)) * 0.03;
+          gradient.addColorStop(0, 'rgba(180,160,140,' + (blobAlpha * 2.5) + ')');
+          gradient.addColorStop(0.5, 'rgba(180,160,140,' + blobAlpha + ')');
+          gradient.addColorStop(1, 'rgba(180,160,140,0)');
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(posX, posY, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    </script>
+    <style>
+      #fluidCanvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

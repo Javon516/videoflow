@@ -1,0 +1,124 @@
+<h2>A 方案 vs B 方案 · 具体呈现对比</h2>
+<p class="subtitle">同是霓虹赛博风格，左侧仅换肤 / 右侧换肤+布局调整</p>
+
+<div class="split">
+  <!-- ====== A 方案：仅换肤 ====== -->
+  <div class="mockup">
+    <div class="mockup-header" style="background:linear-gradient(135deg,#ff2d78,#bd00ff);">A 方案 · 仅换肤</div>
+    <div class="mockup-body">
+      <div style="background:#050510; padding:28px; font-family:system-ui; color:#e0e0f0; position:relative; overflow:hidden; min-height:520px; font-size:0.82rem;">
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%, rgba(255,0,128,0.02) 0deg, rgba(0,255,255,0.02) 90deg, rgba(128,0,255,0.02) 180deg, rgba(0,255,128,0.02) 270deg, rgba(255,0,128,0.02) 360deg);"></div>
+        <div style="position:relative;z-index:1;">
+          <!-- Header - same as now -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(255,45,120,0.15);margin-bottom:20px;">
+            <span style="font-family:Georgia,serif;font-size:1.1rem;">&#9670; <span style="color:#ff2d78;">VideoFlow</span></span>
+            <span style="color:#6a7a8a;font-size:0.7rem;">视频库</span>
+          </div>
+          <!-- Title -->
+          <div style="font-family:Georgia,serif;font-size:1.6rem;margin-bottom:2px;">视频库</div>
+          <div style="font-size:0.65rem;color:#5a6070;margin-bottom:20px;">上传本地视频，在线播放与截帧</div>
+          <!-- Upload btn -->
+          <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+            <span style="padding:8px 20px;border:1px solid #ff2d78;border-radius:4px;color:#ff2d78;font-size:0.7rem;box-shadow:0 0 12px rgba(255,45,120,0.15);">&#10514; 上传视频</span>
+          </div>
+          <!-- Grid - 3 cols like current -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+            <div style="background:rgba(255,255,255,0.02);border:1px solid #ff2d78;border-radius:4px;overflow:hidden;box-shadow:0 0 10px rgba(255,45,120,0.12);">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,45,120,0.08),rgba(128,0,255,0.04));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#ff2d78;">&#9654;</div>
+              <div style="padding:8px 12px;font-size:0.65rem;">demo.mp4</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);"></div>
+              <div style="padding:8px 12px;font-size:0.65rem;color:#5a6070;">clip.mov</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;">
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);"></div>
+              <div style="padding:8px 12px;font-size:0.65rem;color:#5a6070;">footage.mp4</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:10px;background:rgba(0,255,128,0.06);border:1px solid rgba(0,255,128,0.2);border-radius:4px;font-size:0.6rem;color:#00ff88;text-align:center;">
+            &#9670; 布局结构与原来完全一致 &middot; 只换了霓虹配色
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== B 方案：换肤+布局调整 ====== -->
+  <div class="mockup">
+    <div class="mockup-header" style="background:linear-gradient(135deg,#ff2d78,#0ff);">B 方案 · 换肤 + 布局增强</div>
+    <div class="mockup-body">
+      <div style="background:#050510; padding:28px; font-family:system-ui; color:#e0e0f0; position:relative; overflow:hidden; min-height:520px; font-size:0.82rem;">
+        <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%, rgba(255,0,128,0.02) 0deg, rgba(0,255,255,0.02) 90deg, rgba(128,0,255,0.02) 180deg, rgba(0,255,128,0.02) 270deg, rgba(255,0,128,0.02) 360deg);"></div>
+        <div style="position:relative;z-index:1;">
+          <!-- Header - redesigned -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(255,45,120,0.15);margin-bottom:20px;">
+            <span style="font-family:Georgia,serif;font-size:1.1rem;">&#9670; <span style="color:#ff2d78;">VideoFlow</span></span>
+            <span style="padding:6px 14px;border:1px solid #0ff;border-radius:4px;color:#0ff;font-size:0.65rem;box-shadow:0 0 8px rgba(0,255,255,0.15);">&#10514; 上传视频</span>
+          </div>
+          <!-- Hero area -->
+          <div style="text-align:center;padding:36px 0 28px;position:relative;">
+            <div style="font-size:0.55rem;color:#ff2d78;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;">Video Frame Extraction Suite</div>
+            <div style="font-family:Georgia,serif;font-size:2rem;margin-bottom:4px;">视<span style="color:#0ff;">频</span>库</div>
+            <div style="font-size:0.65rem;color:#5a6070;">拖拽文件 · 在线播放 · 智能截帧</div>
+            <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:1px;background:linear-gradient(90deg,#ff2d78,#0ff,#bd00ff);"></div>
+          </div>
+          <!-- Grid - 2 cols larger cards -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="background:rgba(255,255,255,0.02);border:1px solid #ff2d78;border-radius:6px;overflow:hidden;box-shadow:0 0 14px rgba(255,45,120,0.15);transition:all 0.3s;">
+              <div style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,45,120,0.1),rgba(128,0,255,0.05));display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#ff2d78;position:relative;">
+                &#9654;
+                <span style="position:absolute;top:6px;right:8px;font-size:0.5rem;color:#0ff;background:rgba(0,0,0,0.8);padding:2px 6px;border-radius:2px;font-family:monospace;">00:05:23</span>
+              </div>
+              <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.7rem;">demo_video.mp4</span>
+                <span style="font-size:0.6rem;color:#ff2d78;background:rgba(255,45,120,0.1);padding:3px 8px;border-radius:2px;">MP4</span>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(0,255,255,0.12);border-radius:6px;overflow:hidden;box-shadow:0 0 8px rgba(0,255,255,0.08);">
+              <div style="aspect-ratio:16/9;background:rgba(255,255,255,0.01);display:flex;align-items:center;justify-content:center;position:relative;">
+                <span style="position:absolute;top:6px;right:8px;font-size:0.5rem;color:#0ff;background:rgba(0,0,0,0.8);padding:2px 6px;border-radius:2px;font-family:monospace;">00:12:40</span>
+              </div>
+              <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.7rem;">clip_02.mov</span>
+                <span style="font-size:0.6rem;color:#0ff;background:rgba(0,255,255,0.1);padding:3px 8px;border-radius:2px;">MOV</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:10px;background:rgba(189,0,255,0.06);border:1px solid rgba(189,0,255,0.2);border-radius:4px;font-size:0.6rem;color:#bd00ff;text-align:center;">
+            &#9670; Hero区 + 更大卡片 + 格式标签 + 时间码 &middot; 更展示性
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>主要差异一览</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;">
+
+    <div style="background:rgba(255,45,120,0.06);border:1px solid rgba(255,45,120,0.2);border-radius:6px;padding:18px;">
+      <div class="label" style="color:#ff2d78;">A · 仅换肤</div>
+      <ul style="margin:8px 0 0;padding-left:16px;font-size:0.85rem;color:#c0c8d8;">
+        <li>布局 100% 不变（3列网格、页头位置、卡片结构）</li>
+        <li>颜色和纹理替换为霓虹赛博</li>
+        <li>CSS 变量全面更新</li>
+        <li>动画和动效替换</li>
+        <li>改动量小、风险低</li>
+      </ul>
+    </div>
+
+    <div style="background:rgba(0,255,255,0.06);border:1px solid rgba(0,255,255,0.2);border-radius:6px;padding:18px;">
+      <div class="label" style="color:#0ff;">B · 换肤 + 布局增强</div>
+      <ul style="margin:8px 0 0;padding-left:16px;font-size:0.85rem;color:#c0c8d8;">
+        <li>新增 Hero 区域（标题、副标题、装饰线）</li>
+        <li>卡片从3列改为2列、更大更突出</li>
+        <li>卡片增加格式标签、时间码覆盖层</li>
+        <li>上传按钮移至 header</li>
+        <li>页面更有层次和展示性</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
