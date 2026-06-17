@@ -74,16 +74,86 @@ videoflow/
 | `GET`    | `/api/ads`                                  | 广告列表（含时长）|
 | `GET`    | `/api/ads/{id}/stream`                      | 广告视频流       |
 
-## 启动
+## 环境要求
+
+- **Python** >= 3.10
+- **Node.js** >= 18
+- **npm** >= 9
+
+## 安装与启动
+
+### 1. 克隆项目
 
 ```bash
-# 后端
-cd backend
-uvicorn main:app --reload
+git clone <your-repo-url>
+cd videoflow
+```
 
-# 前端
+### 2. 后端
+
+```bash
+cd backend
+
+# 创建虚拟环境（推荐）
+python -m venv venv
+
+# 激活虚拟环境
+# Windows:
+venv\Scripts\activate
+# macOS / Linux:
+source venv/bin/activate
+
+# 安装依赖
+pip install -r requirements.txt
+
+# 启动服务（默认 http://localhost:8000）
+uvicorn main:app --reload
+```
+
+依赖说明：
+| 包 | 用途 |
+|---|---|
+| `fastapi` | Web 框架 |
+| `uvicorn` | ASGI 服务器 |
+| `python-multipart` | 处理文件上传 |
+| `opencv-python` | 视频解码与帧提取 |
+
+### 3. 前端
+
+```bash
 cd frontend
+
+# 安装依赖
+npm install
+
+# 启动开发服务器（默认 http://localhost:5173）
 npm run dev
+```
+
+Vite 开发服务器会自动代理 `/api` 请求到后端 `http://localhost:8000`。
+
+### 4. 准备数据
+
+在 `data/` 目录下放入视频和广告文件：
+
+```
+data/
+├── videos/        # 主视频（.mp4 / .avi / .mkv / .mov / .webm）
+└── ads/           # 广告视频（同样格式，可选）
+```
+
+首次启动会自动创建 `data/videos/.thumbnails/` 和 `data/videos/.frames/` 缓存目录。
+
+## 构建部署
+
+```bash
+# 构建前端静态文件
+cd frontend
+npm run build    # 输出到 frontend/dist/
+
+# 生产环境启动后端（可直接托管 dist）
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
 ## 设计主题
